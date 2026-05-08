@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>激素的秘密 · 从 HPG 轴理解男女、经期、恋爱、生育与衰老</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+    color: #2c3e50;
+    background: #f5f6f8;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 40px 50px;
+    border-radius: 12px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+  header {
+    text-align: center;
+    padding-bottom: 28px;
+    border-bottom: 3px solid #c7588a;
+    margin-bottom: 24px;
+  }
+  header h1 {
+    font-size: 32px;
+    color: #6f2547;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 6px;
+  }
+  header .meta {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #999;
+  }
+  /* Tab 导航 */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 3px solid #c7588a;
+    margin-bottom: 28px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    background: #fbf0f5;
+    border: 1px solid #f0d0e0;
+    border-bottom: none;
+    color: #8e3361;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .tab-btn:hover {
+    background: #f2d5e3;
+    color: #6f2547;
+  }
+  .tab-btn.active {
+    background: #c7588a;
+    color: #fff;
+    border-color: #c7588a;
+    font-weight: 600;
+  }
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.3s;
+  }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  h2 {
+    font-size: 22px;
+    color: #6f2547;
+    margin: 4px 0 18px;
+    padding-left: 14px;
+    border-left: 5px solid #c7588a;
+  }
+  h3 {
+    font-size: 17px;
+    color: #2c3e50;
+    margin: 26px 0 12px;
+  }
+  h4 {
+    font-size: 15px;
+    color: #6f2547;
+    margin: 18px 0 8px;
+  }
+  p { margin: 10px 0; font-size: 15px; }
+  ul, ol { padding-left: 24px; margin: 10px 0; }
+  li { margin: 5px 0; font-size: 14px; }
+  strong { color: #1e1e1e; }
+  .star { color: #e74c3c; font-weight: 600; }
+  em { color: #8e3361; font-style: normal; font-weight: 500; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #6f2547;
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #fbfafb; }
+  tr:hover td { background: #fdf3f8; }
+  /* 流程图样式 */
+  .flow {
+    background: #f7f3f9;
+    border-left: 4px solid #c7588a;
+    padding: 16px 20px;
+    margin: 14px 0;
+    border-radius: 6px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    color: #4a1f38;
+    overflow-x: auto;
+  }
+  /* 知识卡片 */
+  .card {
+    background: #fafbfc;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 14px 0;
+  }
+  .card.pink {
+    background: #fff5fa;
+    border-color: #f5c8dc;
+  }
+  .card.pink h4 { color: #a02e64; }
+  .card.blue {
+    background: #eef6fc;
+    border-color: #b7d5ed;
+  }
+  .card.blue h4 { color: #2471a3; }
+  .card.yellow {
+    background: #fff7e0;
+    border-color: #f0c040;
+  }
+  .card.yellow h4 { color: #b95f00; }
+  .card.red {
+    background: #fff0f0;
+    border-left: 4px solid #e74c3c;
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0 6px 6px 0;
+  }
+  .card.red h4 { color: #c0392b; }
+  .card.green {
+    background: #f0faf5;
+    border-color: #c3e6d2;
+  }
+  .card.green h4 { color: #2b7a4b; }
+  /* 例子块 */
+  .example {
+    background: #f9f9f9;
+    border-left: 3px solid #999;
+    padding: 10px 16px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: #555;
+    border-radius: 0 4px 4px 0;
+  }
+  .example::before {
+    content: "🔬 例子：";
+    font-weight: 600;
+    color: #333;
+  }
+  /* 两栏网格 */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 14px 0;
+  }
+  /* 徽章 */
+  .badge {
+    display: inline-block;
+    background: #c7588a;
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-right: 4px;
+  }
+  .badge.pink { background: #c7588a; }
+  .badge.blue { background: #3498db; }
+  .badge.red { background: #e74c3c; }
+  .badge.green { background: #2b7a4b; }
+  .badge.gray { background: #7f8c8d; }
+  /* TL;DR 摘要 */
+  .tldr {
+    background: linear-gradient(135deg, #c7588a 0%, #6f2547 100%);
+    color: #fff;
+    padding: 18px 24px;
+    border-radius: 10px;
+    margin: 16px 0 24px;
+    font-size: 15px;
+  }
+  .tldr strong { color: #fff; }
+  .tldr::before {
+    content: "💡 TL;DR";
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+  }
+  footer .disclaimer {
+    background: #fff7e0;
+    border: 1px solid #f0c040;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    color: #6b4a00;
+    font-size: 13px;
+    text-align: left;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; padding: 20px; }
+    .tabs { display: none; }
+    .tab-content { display: block !important; page-break-before: always; }
+    .tab-content:first-of-type { page-break-before: auto; }
+  }
+  @media (max-width: 768px) {
+    .container { padding: 20px; }
+    .two-col { grid-template-columns: 1fr; }
+    .tab-btn { padding: 8px 14px; font-size: 13px; }
+    header h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>激素的秘密</h1>
+  <div class="subtitle">从 HPG 轴理解男女、经期、恋爱、生育与衰老</div>
+  <div class="subtitle" style="color:#888; font-size:13px;">一份对话式生成的内分泌科普整理</div>
+</header>
+
+<!-- ===== TAB NAV ===== -->
+<div class="tabs">
+  <button class="tab-btn active" data-tab="overview">📖 概览</button>
+  <button class="tab-btn" data-tab="male">👨 男性激素</button>
+  <button class="tab-btn" data-tab="female">👩 女性激素</button>
+  <button class="tab-btn" data-tab="pms">💔 经期综合症</button>
+  <button class="tab-btn" data-tab="love">❤️ 恋爱三阶段</button>
+  <button class="tab-btn" data-tab="baby">🤰 怀孕分娩哺乳</button>
+  <button class="tab-btn" data-tab="diseases">⚠️ 性别差异与疾病</button>
+  <button class="tab-btn" data-tab="summary">🔗 主线总结</button>
+</div>
+
+<!-- ========== TAB 1 · 概览 ========== -->
+<div class="tab-content active" id="tab-overview">
+  <h2>① 概览 · HPG 轴与激素的基本规则</h2>
+  <div class="tldr">
+    男女性激素都由同一条轴调控：<strong>下丘脑 → 垂体 → 性腺（HPG 轴）</strong>。同一套机制，在不同激素、不同节律下，既造就了生殖、爱情、衰老，也造就了 PMS、PCOS、更年期这些"失效模式"。
+  </div>
+
+  <h3>🧬 HPG 轴（Hypothalamic–Pituitary–Gonadal Axis）</h3>
+  <div class="flow">下丘脑（GnRH 脉冲式分泌）
+    ↓
+垂体前叶（FSH + LH）
+    ↓
+性腺（睾丸 / 卵巢）
+    ↓
+分泌性激素（睾酮 / 雌激素 / 孕酮）
+    ↓
+负反馈回到下丘脑和垂体</div>
+
+  <div class="card red">
+    <h4>⚠️ 为什么必须"脉冲式"？</h4>
+    <p>GnRH 必须每 60–90 分钟释放一次才有效。如果持续释放，垂体反而会"关机"（受体下调）。</p>
+    <div class="example">临床上治疗前列腺癌、子宫内膜异位症的药物"亮丙瑞林"就是 GnRH 类似物——它持续作用，把 HPG 轴"人为关掉"，用来降低性激素水平。</div>
+  </div>
+
+  <h3>🔬 激素的分子作用机理</h3>
+
+  <div class="two-col">
+    <div class="card pink">
+      <h4>类固醇激素（性激素都是）</h4>
+      <p><strong>脂溶性 · 基因组效应</strong></p>
+      <ol>
+        <li>扩散穿过细胞膜</li>
+        <li>结合胞内受体（AR/ER/PR）</li>
+        <li>进入细胞核</li>
+        <li>结合 DNA 反应元件（ARE/ERE/PRE）</li>
+        <li>调节基因转录 → 蛋白合成</li>
+      </ol>
+      <p><em>节奏：慢，小时级</em></p>
+    </div>
+    <div class="card blue">
+      <h4>肽类激素（GnRH、FSH、LH、催产素等）</h4>
+      <p><strong>水溶性 · 膜受体信号</strong></p>
+      <ol>
+        <li>结合细胞膜受体（GPCR）</li>
+        <li>激活第二信使（cAMP、IP3/DAG、Ca²⁺）</li>
+        <li>启动蛋白激酶级联反应</li>
+        <li>快速改变细胞功能</li>
+      </ol>
+      <p><em>节奏：快，秒–分钟级</em></p>
+    </div>
+  </div>
+
+  <div class="card yellow">
+    <h4>💡 还有"非基因组效应"</h4>
+    <p>类固醇激素也能走细胞膜受体通路做快速动作。例如：</p>
+    <ul>
+      <li><strong>孕酮</strong>作用于精子膜上的 CatSper 钙通道 → 秒级激活精子</li>
+      <li><strong>雌激素</strong>快速激活血管内皮 eNOS → 几分钟内血管舒张</li>
+    </ul>
+  </div>
+
+  <h3>📊 男女对比一览</h3>
+  <table>
+    <thead>
+      <tr><th>维度</th><th>男性</th><th>女性</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>核心激素</td><td>睾酮（持续分泌）</td><td>雌激素 + 孕酮（周期性）</td></tr>
+      <tr><td>分泌节律</td><td>日节律（清晨高）</td><td>月节律（28 天周期）</td></tr>
+      <tr><td>反馈机制</td><td>几乎全是负反馈</td><td>排卵前有独特的<strong>正反馈</strong></td></tr>
+      <tr><td>关键酶</td><td>5α-还原酶（T→DHT）、芳香化酶（T→E2）</td><td>芳香化酶（雄激素前体→E2）</td></tr>
+      <tr><td>生殖终点</td><td>精子生成（持续）</td><td>排卵 + 妊娠维持（周期性）</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ========== TAB 2 · 男性激素 ========== -->
+<div class="tab-content" id="tab-male">
+  <h2>② 男性激素 · 一个主角（睾酮）带三个变体</h2>
+  <div class="tldr">
+    男性激素世界简单：<strong>睾酮 T 是主角</strong>，它本身就有作用，还能变身为 <strong>DHT</strong>（在前列腺、毛囊更强）或 <strong>E2</strong>（在脑、骨骼有用）。LH 促合成、FSH 管精子、抑制素管反馈。
+  </div>
+
+  <h3>主要激素</h3>
+  <table>
+    <thead>
+      <tr><th>激素</th><th>来源</th><th>主要作用</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>睾酮 T</strong></td><td>睾丸间质细胞（Leydig）</td><td>最核心，全身多靶点</td></tr>
+      <tr><td>双氢睾酮 DHT</td><td>T 经 <em>5α-还原酶</em> 转化</td><td>外生殖器发育、前列腺、毛囊</td></tr>
+      <tr><td>雌二醇 E2</td><td>T 经 <em>芳香化酶</em> 转化</td><td>骨骼融合、脂肪代谢、情绪、性欲部分调节</td></tr>
+      <tr><td>FSH / LH</td><td>垂体</td><td>LH→刺激合成睾酮；FSH→促精子生成</td></tr>
+      <tr><td>抑制素 B</td><td>支持细胞（Sertoli）</td><td>负反馈抑制垂体 FSH</td></tr>
+    </tbody>
+  </table>
+
+  <h3>睾酮的作用机理</h3>
+  <div class="flow">① LH 结合 Leydig 细胞膜上的 LHR → cAMP 升高
+② 启动胆固醇 → 孕烯醇酮 → <strong>睾酮</strong>的合成路径
+③ 睾酮（脂溶性）扩散进入靶细胞
+④ 结合细胞质的雄激素受体 AR
+⑤ AR-睾酮复合物入核，结合 DNA 上的 ARE
+⑥ 基因转录改变 → 蛋白合成 → 生理效应</div>
+
+  <div class="card pink">
+    <h4>不同组织对睾酮的"用法"不同</h4>
+    <ul>
+      <li><strong>肌肉、骨骼</strong>：直接用 T</li>
+      <li><strong>前列腺、毛囊、外生殖器</strong>：需要先转成 <em>DHT</em>（DHT 与 AR 亲和力比 T 高约 5 倍）</li>
+      <li><strong>大脑、骨骺板</strong>：部分经<em>芳香化酶</em>转成 E2 起作用</li>
+    </ul>
+    <div class="example">治疗脱发的药"非那雄胺"抑制 5α-还原酶 → DHT 下降 → 毛囊不被攻击。但也因此可能影响情绪和性欲，因为 DHT 的作用被普遍降低了。</div>
+    <div class="example">男乳发育（男性青春期早期或使用外源睾酮者）：因为部分 T 被芳香化酶转成 E2，刺激乳腺——所以健美运动员会服用"芳香化酶抑制剂"阻止这个转化。</div>
+  </div>
+
+  <h3>男性睾酮的日常影响因素</h3>
+  <table>
+    <thead><tr><th>因素</th><th>对睾酮的影响</th><th>机理</th></tr></thead>
+    <tbody>
+      <tr><td>睡眠</td><td>睡眠不足 5h → T 下降 10-15%</td><td>T 分泌 70% 在 REM 睡眠</td></tr>
+      <tr><td>大重量力量训练</td><td>短期上升</td><td>刺激 LH 分泌 + 肌肉代谢需求</td></tr>
+      <tr><td>过度有氧/耐力训练</td><td>慢性抑制</td><td>皮质醇升高，间接压低 HPG 轴</td></tr>
+      <tr><td>肥胖</td><td>下降</td><td>脂肪组织的芳香化酶把 T 转成 E2</td></tr>
+      <tr><td>慢性压力</td><td>下降</td><td>皮质醇直接抑制 LH</td></tr>
+      <tr><td>年龄</td><td>30 岁起每年下降 1-2%</td><td>间质细胞功能自然衰退</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card green">
+    <h4>🧪 "胜利者效应"：睾酮是社会激素</h4>
+    <p>不仅仅是生殖激素——睾酮也是<em>竞争与地位</em>的激素。</p>
+    <div class="example">研究（Mazur & Booth 1998）发现赢了比赛、下棋、选举的一方，<strong>睾酮会短期上升</strong>；输的一方则下降。这种变化持续数小时，进一步影响后续行为（赢家更自信，输家更退缩）。父亲抱孩子后睾酮也会下降，这是生理层面的"从竞争者切换到抚养者"。</div>
+  </div>
+</div>
+
+<!-- ========== TAB 3 · 女性激素 ========== -->
+<div class="tab-content" id="tab-female">
+  <h2>③ 女性激素 · 28 天周期的精密编舞</h2>
+  <div class="tldr">
+    女性激素不是"恒定"，而是<strong>每月循环变化</strong>。核心是<em>雌激素 E2</em> 和 <em>孕酮 P</em>，它们在 FSH/LH 指挥下以 28 天为周期起舞。整个系统里有一个<strong>罕见的正反馈</strong>——那就是排卵。
+  </div>
+
+  <h3>主要激素</h3>
+  <table>
+    <thead>
+      <tr><th>激素</th><th>来源</th><th>主要作用</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>雌二醇 E2</strong></td><td>卵泡颗粒细胞</td><td>第二性征、子宫内膜增殖、骨骼保护、心血管保护</td></tr>
+      <tr><td><strong>孕酮 P</strong></td><td>黄体 + 胎盘</td><td>子宫内膜分泌期转化、维持妊娠、体温升高</td></tr>
+      <tr><td>FSH / LH</td><td>垂体</td><td>FSH→卵泡发育；LH 峰→排卵 + 维持黄体</td></tr>
+      <tr><td>抑制素 A/B</td><td>卵泡、黄体</td><td>负反馈抑制 FSH</td></tr>
+      <tr><td>催乳素 PRL</td><td>垂体</td><td>乳腺发育、泌乳</td></tr>
+    </tbody>
+  </table>
+
+  <h3>月经周期中的激素变化（最能说明机理）</h3>
+  <div class="flow"><strong>卵泡期（D1-14）</strong>
+  FSH 上升 → 卵泡发育 → 卵泡分泌 E2 ↑
+  E2 缓慢升高：<em>负反馈</em>抑制 FSH、LH
+
+<strong>排卵期（D14 前后）</strong>
+  E2 达到阈值且持续 48h 以上
+  → 罕见的<em>正反馈</em>
+  → LH 爆发性激增（LH Surge）
+  → 24-36h 内排卵
+
+<strong>黄体期（D15-28）</strong>
+  排卵后卵泡变黄体 → 分泌 P + E2
+  P 升高：子宫内膜分泌期转化
+  基础体温升高 0.3-0.5°C
+  未妊娠 → 黄体萎缩 → P、E2 骤降 → 内膜脱落 → 月经
+  妊娠 → 胚胎分泌 hCG → 维持黄体 → 9-10 周后胎盘接管</div>
+
+  <div class="card pink">
+    <h4>💡 为什么排卵是"正反馈"？</h4>
+    <p>在内分泌学里<strong>正反馈极其罕见</strong>——因为容易失控。身体只在"一定要发生的事"才用正反馈。<strong>排卵是其中之一</strong>（另外两个是分娩时的催产素、哺乳时的射乳反射）。</p>
+    <div class="example">雌激素在卵泡期缓慢升到一个阈值（约 200 pg/mL 持续 48h），下丘脑突然切换逻辑：不再抑制，而是"放大"——LH 在几小时内飙升 10 倍，触发排卵。切换的精确条件不满足，排卵就不会发生，这就是 PCOS 里"卵泡启动了但排不出"的本质。</div>
+  </div>
+
+  <h3>E2 的作用机理（类固醇激素通路）</h3>
+  <div class="flow">① FSH 结合卵泡颗粒细胞膜受体 → cAMP ↑
+② 启动芳香化酶 → 雄烯二酮 → <strong>E2</strong>
+③ E2 扩散进入靶细胞
+④ 结合 ERα 或 ERβ（分布不同）
+⑤ ER-E2 复合物入核，结合 ERE
+⑥ 调控基因表达</div>
+
+  <h3>不同组织的雌激素效应</h3>
+  <table>
+    <thead><tr><th>组织</th><th>效应</th></tr></thead>
+    <tbody>
+      <tr><td>子宫</td><td>内膜增殖</td></tr>
+      <tr><td>乳腺</td><td>导管发育</td></tr>
+      <tr><td>骨骼</td><td>抑制破骨细胞（绝经后骨质疏松高发的原因）</td></tr>
+      <tr><td>肝脏</td><td>增加 HDL、降低 LDL、合成 SHBG 和 CBG</td></tr>
+      <tr><td>血管内皮</td><td>激活 eNOS → NO 舒张血管</td></tr>
+      <tr><td>脑</td><td>情绪（通过 5-HT）、认知、下丘脑温度中枢</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ========== TAB 4 · PMS ========== -->
+<div class="tab-content" id="tab-pms">
+  <h2>④ 经期综合症（PMS / PMDD）</h2>
+  <div class="tldr">
+    PMS 不是单个激素异常，而是<strong>大脑对正常激素波动的异常敏感</strong>——本质上是每月经历一次"类似戒断反应"的神经化学动荡。核心涉及两个通路：<em>孕酮代谢物对 GABA 的作用</em>，以及<em>雌激素对血清素的作用</em>。
+  </div>
+
+  <h3>机理一：孕酮代谢物 → GABA 系统（焦虑、易怒）</h3>
+  <div class="flow"><strong>黄体期：孕酮 ↑↑</strong>
+    ↓ 进入大脑，被 5α-还原酶代谢
+<strong>Allopregnanolone（ALLO，孕烯醇酮）</strong>
+    ↓
+作用于 GABA-A 受体（抑制性神经递质受体）
+    ↓
+<em>正常人</em>：镇静、放松（效果类似苯二氮䓬/酒精）
+<em>PMS 患者</em>：对 ALLO 波动异常敏感
+    ↓
+月经前 ALLO 撤退 → "戒断反应" → 焦虑、易怒、失眠</div>
+
+  <div class="card pink">
+    <h4>💡 所以 PMS ≈ 每月一次的"激素戒断"</h4>
+    <p>同样的生理过程对不同人影响差距巨大——这和每个人对酒精、咖啡因的反应个体差异是一样的，跟<strong>基因多态性</strong>（GABA-A 受体亚基变异）有关。</p>
+    <div class="example">有些女性经前几天会感到"像没喝酒但想喝酒"的状态——这不是心理依赖，而是大脑"内源性抗焦虑药 ALLO"水平在 72 小时内从高峰跌到谷底，GABA 受体来不及适应。</div>
+  </div>
+
+  <h3>机理二：雌激素 → 血清素系统（抑郁、嗜糖）</h3>
+  <div class="flow"><strong>黄体后期：雌激素 E2 骤降</strong>
+    ↓
+脑内血清素 5-HT 合成 ↓、受体敏感性 ↓
+    ↓
+情绪低落、哭泣、暴食（尤其甜食和碳水）
+    ↓
+暴食后血糖 ↑ → 色氨酸入脑 ↑ → 5-HT 合成 ↑ → 暂时缓解</div>
+
+  <div class="example">经前特别想吃巧克力不是"心理作用"——碳水确实能暂时提升 5-HT 水平，是身体在用食物弥补神经递质不足。</div>
+
+  <h3>辅助因素</h3>
+  <ul>
+    <li><strong>前列腺素</strong>（黄体分泌）：痛经、乳房胀痛</li>
+    <li><strong>BDNF</strong>（脑源性神经营养因子）：在激素周期中波动，影响神经可塑性</li>
+  </ul>
+
+  <h3>临床验证：SSRI 为什么有效</h3>
+  <div class="card green">
+    <p>治疗 <strong>PMDD</strong>（经前焦虑障碍，PMS 的严重版本）的一线药是 <em>SSRI</em>（氟西汀、舍曲林等）——直接作用于 5-HT 系统。而且临床发现：</p>
+    <ul>
+      <li><strong>可以只在黄体期吃</strong>（每月后半段服用）</li>
+      <li>效果比常规抗抑郁使用还快（几天起效而非 2-4 周）</li>
+    </ul>
+    <p>这反向证明了 5-HT 通路是 PMS 情绪症状的核心。</p>
+  </div>
+
+  <h3>PMS vs PMDD</h3>
+  <table>
+    <thead><tr><th></th><th>PMS</th><th>PMDD</th></tr></thead>
+    <tbody>
+      <tr><td>发生率</td><td>约 20–50% 育龄女性</td><td>约 3–8% 育龄女性</td></tr>
+      <tr><td>症状</td><td>乳房胀痛、水肿、烦躁</td><td>严重抑郁、绝望、冲突</td></tr>
+      <tr><td>影响功能</td><td>轻微</td><td>严重影响工作和关系</td></tr>
+      <tr><td>治疗</td><td>生活方式 + 维生素 B6、镁</td><td>SSRI、避孕药、甚至 GnRH 类似物</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ========== TAB 5 · 恋爱 ========== -->
+<div class="tab-content" id="tab-love">
+  <h2>⑤ 恋爱的激素三部曲</h2>
+  <div class="tldr">
+    心理学家 <strong>Helen Fisher</strong> 把浪漫关系分成三个阶段，每阶段由不同激素主导。多巴胺的上瘾机制让"上头"；催产素和加压素让"过日子"。两套系统此消彼长，这就是为什么长期关系的"心动"会淡，但"踏实"会深。
+  </div>
+
+  <h3>第一阶段：性欲 / Lust</h3>
+  <div class="card pink">
+    <p><strong>时间尺度</strong>：几秒到几周</p>
+    <table>
+      <thead><tr><th>激素</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td>睾酮（男女都有）</td><td>驱动"想要性"的原始欲望，不指向特定对象</td></tr>
+        <tr><td>雌激素</td><td>女性在排卵期吸引力上升的生理信号</td></tr>
+      </tbody>
+    </table>
+    <div class="example">女性在排卵期（雌激素峰值）声音会稍变尖、体味变化，男性会下意识觉得更有吸引力——这是生物学层面的吸引，不需要"心动"。</div>
+  </div>
+
+  <h3>第二阶段：吸引 / Attraction（"上头期"）</h3>
+  <div class="card yellow">
+    <p><strong>时间尺度</strong>：几周到 18 个月</p>
+    <table>
+      <thead><tr><th>激素/递质</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td><strong>多巴胺</strong>（↑↑↑）</td><td>奖赏系统过载，和可卡因成瘾<em>同一通路</em>（VTA-NAc）——所以"爱上瘾"不是比喻</td></tr>
+        <tr><td>去甲肾上腺素（↑）</td><td>心跳加速、手心出汗、失眠、没食欲</td></tr>
+        <tr><td><strong>血清素</strong>（↓）</td><td>和强迫症（OCD）患者一样的低 5-HT 水平——所以你会反复想 TA，停不下来</td></tr>
+        <tr><td>皮质醇（↑）</td><td>紧张、亢奋，见到 TA 就 stress</td></tr>
+        <tr><td>NGF（神经生长因子）</td><td>初恋者 NGF 显著升高，1 年后回归正常（Pavia 大学 2006 研究）</td></tr>
+      </tbody>
+    </table>
+    <div class="example">Marazziti 等人（1999）采集热恋中人的血液发现 5-HT 水平比正常人低 40%——正好是 OCD 患者的水平。这解释了为什么会"满脑子都是 TA"——生理上的强迫性思维。</div>
+    <div class="example">多巴胺受体在持续刺激下会脱敏（受体下调），所以即使对方没变，激情也会自然消退——这是生物学意义上的"多巴胺退去就不爱了"。</div>
+  </div>
+
+  <h3>第三阶段：依恋 / Attachment（"过日子"）</h3>
+  <div class="card green">
+    <p><strong>时间尺度</strong>：18 个月以后</p>
+    <table>
+      <thead><tr><th>激素</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td><strong>催产素 Oxytocin</strong></td><td>拥抱、接吻、性高潮都释放；促进信任、共情、依恋</td></tr>
+        <tr><td><strong>加压素 Vasopressin（AVP）</strong></td><td>男性的"长期配偶忠诚"激素</td></tr>
+        <tr><td>内啡肽</td><td>和伴侣相处的"舒适感"，类似安全温暖的满足</td></tr>
+      </tbody>
+    </table>
+    <div class="example"><strong>草原田鼠 vs 山地田鼠的经典研究</strong>：两个近缘物种，基因组差异很小。但草原田鼠（一夫一妻）脑内 AVP 受体表达高，山地田鼠（滥交）低。用病毒载体改造基因，让山地田鼠的脑区表达 AVP 受体，它们就变得"专一"了。这是"长期关系"有生理基础的直接证据。</div>
+    <div class="example">拥抱持续 20 秒以上就显著释放催产素；摸宠物也有效；生产和哺乳时释放量最大——同一个激素串联起了"信任、性、亲子"三种关系。</div>
+  </div>
+
+  <h3>多巴胺和催产素系统的此消彼长</h3>
+  <div class="card blue">
+    <p>长期关系里，多巴胺系统会<em>下降</em>，催产素-加压素系统<em>上升</em>。所以：</p>
+    <ul>
+      <li>老夫老妻的"心动"变少，但"踏实"变多——这不是爱少了，是<em>激素底色换了</em></li>
+      <li>很多人把激情消退误解为"不爱了"——但真正的问题是依恋系统有没有建立</li>
+      <li>一直追求多巴胺高峰的人更容易频繁换伴侣——因为大脑把"新鲜刺激"等同于爱</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ========== TAB 6 · 怀孕分娩哺乳 ========== -->
+<div class="tab-content" id="tab-baby">
+  <h2>⑥ 怀孕 · 分娩 · 哺乳的激素全流程</h2>
+  <div class="tldr">
+    从受精到哺乳，是一场 2 年左右的激素马拉松。hCG 维持早期妊娠，孕酮让子宫"安静"，催产素启动分娩并推动哺乳。催产素是整场戏的明星——它同时主宰分娩、射乳、亲子依恋。
+  </div>
+
+  <h3>受孕（精卵相遇的那一刻）</h3>
+  <ul>
+    <li><strong>LH 峰</strong>：触发排卵（24–36 小时内）</li>
+    <li><strong>孕酮</strong>：触发精子"超激活"（hyperactivation）——让精子尾巴疯狂摆动穿透卵子透明带</li>
+  </ul>
+  <div class="example">精子能"超激活"靠的是精子膜上的 CatSper 钙通道——这是<strong>非基因组效应</strong>的经典例子：孕酮不进细胞核，直接开钙通道，秒级生效。这一通路异常是某些男性不育的原因。</div>
+
+  <h3>怀孕 40 周的激素全景</h3>
+  <table>
+    <thead><tr><th>激素</th><th>出场时间</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td><strong>hCG</strong><br>（人绒毛膜促性腺激素）</td><td>受精后 6–10 天起</td><td>胚胎滋养层分泌，<em>维持黄体不萎缩</em>；<strong>早孕试纸测的就是它</strong>；孕 10 周达峰后下降</td></tr>
+      <tr><td><strong>孕酮</strong></td><td>全程</td><td>前 10 周黄体分泌，之后胎盘接管；让子宫"安静"防宫缩；<em>抑制免疫排斥</em>（防止母体把胚胎当异物）</td></tr>
+      <tr><td>雌激素 E3（雌三醇）</td><td>胎盘分泌</td><td>子宫增大、乳腺发育、促进血管生成</td></tr>
+      <tr><td>松弛素 Relaxin</td><td>全程，分娩前达峰</td><td>软化骨盆韧带、宫颈——所以孕妇会"骨盆松"、走路摇晃</td></tr>
+      <tr><td>hPL（胎盘催乳素）</td><td>中晚期</td><td>制造<em>胰岛素抵抗</em>让母体血糖升高供胎儿（所以妊娠糖尿病高发）；乳腺发育</td></tr>
+      <tr><td>CRH</td><td>胎盘分泌</td><td>启动分娩的"胎儿时钟"，越到后期越高</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card blue">
+    <h4>💡 为什么早孕试纸准？</h4>
+    <p>hCG 只在受精卵着床后才由胚胎合成，而且孕 4-8 周浓度翻倍式增长。这是身体里最"特异"的信号之一——有这个激素，基本就是怀孕了（极少数癌症也会产生，所以男性测出 hCG 要查睾丸肿瘤）。</p>
+  </div>
+
+  <h3>分娩 · 催产素登场</h3>
+  <div class="flow">胎儿成熟 → 胎儿肾上腺皮质醇 ↑ → 胎盘 CRH ↑
+    ↓
+孕酮/雌激素比例翻转（E/P ↑）→ 子宫不再"安静"
+    ↓
+<strong>催产素 Oxytocin 大量分泌 → 强直性宫缩</strong>
+    ↓ <em>正反馈循环</em>
+宫缩 → 推挤宫颈 → 神经反射 → 更多催产素
+    ↓
+前列腺素协同 → 软化宫颈 + 增强宫缩
+    ↓
+分娩</div>
+
+  <div class="example">临床上用的"缩宫素"（oxytocin）就是人工合成的催产素——把生理激素直接当药用，用于催产或产后止血。</div>
+
+  <h3>产后 · 哺乳</h3>
+  <table>
+    <thead><tr><th>激素</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td><strong>催乳素 Prolactin</strong>（垂体）</td><td><em>合成乳汁</em>；吸吮越多分泌越多（按需供应）；<strong>同时抑制 GnRH</strong>→哺乳期闭经（天然避孕，但不可靠）</td></tr>
+      <tr><td><strong>催产素</strong>（再次登场）</td><td><em>射乳反射</em>：听到婴儿哭、看到婴儿就反射性释放，让乳汁流出</td></tr>
+      <tr><td>雌激素/孕酮</td><td>产后<em>骤降</em>（90% 以上）——这是<strong>产后抑郁</strong>的激素基础，类似于 PMDD 的放大版</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card red">
+    <h4>⚠️ 产后抑郁不是"想不开"</h4>
+    <p>短短几天内雌孕激素下降 90% 以上，加上睡眠剥夺、哺乳疼痛、新身份焦虑——生理基础异常严峻。10-20% 产妇会经历不同程度的产后抑郁，需要医疗介入（包括 SSRI，部分在哺乳期也可安全使用）。</p>
+  </div>
+</div>
+
+<!-- ========== TAB 7 · 性别差异与疾病 ========== -->
+<div class="tab-content" id="tab-diseases">
+  <h2>⑦ 性别差异与四类常见激素相关问题</h2>
+  <div class="tldr">
+    雌激素-孕酮周期既是女性的生理优势（心血管保护、5-HT 调节），也是脆弱性（压力一扰动就闭经、PMS、产后抑郁、更年期）。这里讲四个典型"失效模式"：压力性闭经、PCOS、避孕药情绪影响、更年期心血管风险。
+  </div>
+
+  <h3>7.1 男女皮质醇差异 · 为什么女性更容易压力性闭经/抑郁</h3>
+
+  <h4>机制一：HPA 与 HPG 的"跷跷板"</h4>
+  <div class="flow">压力 → CRH（下丘脑）
+    ↓
+垂体 ACTH ↑ → 肾上腺皮质醇 ↑
+    ↓
+<strong>CRH 和皮质醇直接抑制 GnRH</strong>
+    ↓
+LH/FSH ↓ → 卵巢功能下降 → 闭经</div>
+  <p>男女都有，但<strong>女性 HPG 轴对 HPA 抑制更敏感</strong>——男性睾酮分泌"皮实"；女性卵泡发育必须依赖精准 LH/FSH 比例，稍扰就出错。</p>
+  <div class="example">功能性下丘脑性闭经（FHA）：备考、失恋、过度节食、过度运动，都可能让月经"停掉"。男性在极端压力下睾酮会下降但不会出现等效的"生殖关停"。</div>
+
+  <h4>机制二：血清素合成性别差异</h4>
+  <p>Nishizawa（1997）PET 扫描测大脑 5-HT 合成速率：<strong>男性比女性快约 52%</strong>。女性 5-HT 系统"储备"更薄，激素一波动就容易跌破临界值。</p>
+  <div class="example">月经前、产后、更年期——都是 E2 骤降期，都是女性情绪障碍高发期。本质是同一个系统（E2→5-HT）在不同生命阶段的反复扰动。</div>
+
+  <h4>机制三："tend and befriend" vs "fight or flight"</h4>
+  <ul>
+    <li><strong>男性</strong>：fight or flight（战斗或逃跑）——肾上腺素 + 睾酮主导</li>
+    <li><strong>女性</strong>：tend and befriend（照料与结盟）——催产素释放更多，倾向求助</li>
+  </ul>
+  <p>慢性压力下女性皮质醇反复升高 + 催产素耗竭 → 情绪更易崩溃。</p>
+
+  <h4>机制四：雌激素让皮质醇"假性升高"</h4>
+  <p>雌激素促进肝脏合成 <em>CBG（皮质醇结合球蛋白）</em>，女性血液总皮质醇看起来比男性高，但<strong>游离皮质醇其实差不多</strong>——化验单上不能简单横向比较男女总皮质醇。</p>
+
+  <hr style="border:none; border-top:2px dashed #e5e7eb; margin: 30px 0;">
+
+  <h3>7.2 PCOS · 胰岛素和 LH 的共谋</h3>
+  <p>PCOS 影响育龄女性 <strong>8–13%</strong>，是最常见的女性内分泌疾病，也是女性不孕最常见原因。</p>
+
+  <h4>核心病机：两个"相互强化"的异常</h4>
+  <ol>
+    <li>胰岛素抵抗</li>
+    <li>LH/FSH 比例失衡（LH 偏高）</li>
+  </ol>
+
+  <h4>完整机理链</h4>
+  <div class="flow">遗传 + 生活方式
+    ↓
+胰岛素抵抗 → <strong>高胰岛素血症</strong>
+    ↓
+【三路攻击】
+  ① 胰岛素刺激卵巢 Theca 细胞 → 雄激素 ↑
+  ② 胰岛素抑制肝脏 SHBG 合成 → <em>游离睾酮 ↑↑</em>
+     （SHBG 是"运输车"，车少了游离激素就高）
+  ③ 胰岛素作用于下丘脑 → GnRH 脉冲加快 → LH 分泌 ↑
+    ↓
+<strong>LH/FSH 比值 ↑</strong>（常 >2:1，正常 <1.5:1）
+    ↓
+【LH 高 + FSH 不足】
+  - 卵泡启动但长不成熟 → 不排卵
+  - 未成熟小卵泡堆积在卵巢周边 → B 超"多囊"影像
+  - 无排卵 → 无黄体 → 无孕酮
+    ↓
+【高雄激素临床表现】
+  - 痤疮（下巴、下颌角）
+  - 多毛（嘴周、乳晕、下腹正中、大腿）
+  - 男性型脱发（发际线后移）
+  - 黑棘皮病（脖子/腋下皮肤发黑变厚——胰岛素抵抗的皮肤标志）</div>
+
+  <h4>诊断标准（Rotterdam 2003，3 选 2）</h4>
+  <ol>
+    <li>月经稀发或闭经（无排卵）</li>
+    <li>临床或血检高雄激素</li>
+    <li>B 超见多囊样卵巢（一侧 ≥12 个 2-9mm 小卵泡）</li>
+  </ol>
+
+  <h4>为什么 PCOS 女性容易胖</h4>
+  <p>胰岛素抵抗 → 细胞"听不到"胰岛素 → 胰腺分泌更多 → 高胰岛素本身是<em>强烈的储脂信号</em> → 脂肪堆积（尤其腹部）→ 脂肪组织释放炎症因子 → 胰岛素抵抗加重 → <strong>恶性循环</strong>。</p>
+
+  <h4>治疗逻辑（对应每一环）</h4>
+  <table>
+    <thead><tr><th>目标</th><th>药物/方法</th><th>作用点</th></tr></thead>
+    <tbody>
+      <tr><td>改善胰岛素抵抗</td><td><strong>减重 5–10%</strong>、二甲双胍</td><td>切断源头；很多人只靠减重就恢复排卵</td></tr>
+      <tr><td>保护子宫内膜</td><td>口服避孕药、周期性孕酮</td><td>补充"缺失的孕酮"</td></tr>
+      <tr><td>抗雄（改善痤疮多毛）</td><td>螺内酯、口服避孕药</td><td>直接抗雄或降低游离 T</td></tr>
+      <tr><td>促排卵备孕</td><td>来曲唑、克罗米芬</td><td>重启 FSH，强制卵泡成熟</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card yellow">
+    <h4>💡 关键洞察</h4>
+    <p>PCOS 不是"卵巢病"，是<strong>全身代谢病在卵巢的表现</strong>。所以治疗 PCOS 的第一步往往是减肥，而不是妇科药。</p>
+  </div>
+
+  <hr style="border:none; border-top:2px dashed #e5e7eb; margin: 30px 0;">
+
+  <h3>7.3 避孕药与情绪 · 4 个机制</h3>
+
+  <h4>避孕药怎么避孕？</h4>
+  <p>短效复方避孕药含两种激素：<em>炔雌醇（人工雌激素）</em> + <em>某种孕激素</em>。</p>
+  <div class="flow">外源孕激素持续入血
+    ↓
+给下丘脑"已经排过卵"的假信号
+    ↓
+GnRH 脉冲被抑制 → LH/FSH 低 → 卵泡不发育、不排卵
+    ↓
+外源雌激素维持子宫内膜稳定（防止不规则出血）
+    ↓
+孕激素使宫颈黏液变黏稠、内膜不适合着床</div>
+
+  <h4>为什么会影响情绪？4 个独立机制</h4>
+
+  <div class="card pink">
+    <h4>① 天然孕酮 vs 人工孕激素：GABA 通路差异（最关键）</h4>
+    <p>还记得 PMS 那节讲的 Allopregnanolone（ALLO）吗？</p>
+    <div class="flow">天然孕酮 P
+    ↓ 5α-还原酶
+ALLO
+    ↓
+激活 GABA-A 受体 → 镇静、抗焦虑</div>
+    <p><strong>人工孕激素（左炔诺孕酮、地索高诺酮等）代谢路径不同</strong>——很多不能变成 ALLO，还可能竞争性占据 GABA-A 受体但不激活，相当于"假钥匙卡住锁"，脑内"内源性抗焦虑药"消失。</p>
+  </div>
+
+  <div class="card blue">
+    <h4>② 消除了激素波动——双刃剑</h4>
+    <p>自然月经周期激素像过山车，避孕药把它压平成一条直线。</p>
+    <ul>
+      <li>对 PMS/PMDD 患者：稳定反而<em>改善</em>情绪</li>
+      <li>对本来周期平稳的人：失去自然雌激素高峰（排卵前）的"正向情绪波"，可能感到平淡</li>
+    </ul>
+  </div>
+
+  <div class="card yellow">
+    <h4>③ 游离睾酮下降 → 性欲下降</h4>
+    <div class="flow">EE（人工雌激素）刺激肝脏 SHBG ↑↑
+    ↓
+游离睾酮 ↓↓（可低于正常值 50-60%）
+    ↓
+性欲下降、疲劳感</div>
+    <p>可逆但缓慢——停药后 SHBG 可能 6 个月以上才恢复。</p>
+  </div>
+
+  <div class="card green">
+    <h4>④ 孕激素种类差异巨大</h4>
+    <table>
+      <thead><tr><th>孕激素</th><th>常见品牌</th><th>雄激素活性</th><th>情绪倾向</th></tr></thead>
+      <tbody>
+        <tr><td>左炔诺孕酮</td><td>毓婷、优思悦</td><td>中</td><td>中性到略负</td></tr>
+        <tr><td>去氧孕烯</td><td>妈富隆</td><td>低</td><td>相对温和</td></tr>
+        <tr><td>屈螺酮</td><td>优思明、优思悦</td><td><strong>抗雄 + 抗盐皮质</strong></td><td>对 PMDD 友好，FDA 批准治 PMDD</td></tr>
+        <tr><td>醋酸环丙孕酮</td><td>达英-35</td><td><strong>强抗雄</strong></td><td>治痤疮/PCOS 好，但血栓风险略高</td></tr>
+      </tbody>
+    </table>
+    <p><strong>换品牌</strong>是临床上最常用的应对策略——一种不适应换另一种。</p>
+  </div>
+
+  <div class="card red">
+    <h4>⚠️ 2016 丹麦大型研究</h4>
+    <p>Skovlund et al，100 万女性队列随访 14 年：</p>
+    <ul>
+      <li>使用避孕药者诊断抑郁风险 <strong>+23%</strong></li>
+      <li>使用抗抑郁药风险 <strong>+34%</strong></li>
+      <li>15-19 岁青少年风险最高（<strong>+80%</strong>）</li>
+      <li>启动后 6 个月内风险峰值，之后下降</li>
+    </ul>
+    <p>但要注意：<em>相对风险提升，绝对风险仍不高</em>——大多数人情绪 OK，只有敏感人群受影响。</p>
+  </div>
+
+  <hr style="border:none; border-top:2px dashed #e5e7eb; margin: 30px 0;">
+
+  <h3>7.4 更年期 · 为什么雌激素下降会心血管病高发</h3>
+
+  <div class="card pink">
+    <h4>流行病学图景</h4>
+    <ul>
+      <li>绝经前：女性 CVD 发病率约是同龄男性 <strong>1/3</strong></li>
+      <li>绝经后 10 年内：快速追平</li>
+      <li>65 岁以后：女性 <strong>反超男性</strong></li>
+    </ul>
+    <p>——"心血管保护的性别优势彻底消失"。</p>
+  </div>
+
+  <h4>雌激素怎么保护心血管的（绝经前）</h4>
+
+  <h4>① 血管内皮：NO 通路</h4>
+  <div class="flow">E2 结合血管内皮 ERα
+    ↓
+激活 eNOS（内皮型一氧化氮合酶）
+    ↓
+NO ↑（血管舒张因子）
+    ↓
+血管舒张 · 血压低 · 抗血小板聚集
+    ↓ 同时
+抗氧化、抗炎：降低氧化应激</div>
+  <p>这是<em>快速非基因组效应</em>，几分钟内起效。绝经后 NO 减少 → 血管僵硬度上升。</p>
+
+  <h4>② 血脂谱</h4>
+  <div class="flow">E2 上调肝脏 LDL 受体 → 血清 LDL 清除速率 ↑ → LDL ↓
+E2 促进 HDL（"好胆固醇"）合成 → HDL ↑
+E2 降低脂蛋白(a)（独立心血管危险因素）</div>
+  <p>女性绝经前 LDL 通常比同龄男性低 15-20%。<strong>绝经后 1-2 年 LDL 平均上升 10-15%</strong>。</p>
+
+  <h4>③ 体型与脂肪分布</h4>
+  <ul>
+    <li>绝经前：梨形（皮下脂肪，臀腿）</li>
+    <li>绝经后：苹果形（<strong>内脏脂肪</strong>，腹部）</li>
+  </ul>
+  <div class="example">内脏脂肪 ≠ 皮下脂肪。内脏脂肪直接释放炎症因子（TNF-α、IL-6）和游离脂肪酸到门脉，诱发胰岛素抵抗、脂肪肝、动脉硬化。这是绝经后代谢综合征高发的关键。</div>
+
+  <h4>④ 胰岛素敏感性、炎症、凝血</h4>
+  <ul>
+    <li>E2 维持肌肉、脂肪细胞对胰岛素的敏感性。绝经后 IR ↑ → 2 型糖尿病追上男性</li>
+    <li>E2 抑制 NF-κB（核心炎症通路），降低 CRP、IL-6</li>
+    <li>生理剂量 E2 温和抗凝，但<em>超生理剂量反而促血栓</em>（剂量效应反转）</li>
+  </ul>
+
+  <h4>HRT（激素替代治疗）的争议</h4>
+  <div class="card yellow">
+    <p><strong>2002 年 WHI 研究</strong>显示 HRT 增加乳腺癌、心血管事件 → 全球 HRT 使用率骤降 70%。</p>
+    <p><strong>2010 年后重新分析发现"时机假说"</strong>：</p>
+    <table>
+      <thead><tr><th>启动时机</th><th>心血管风险</th></tr></thead>
+      <tbody>
+        <tr><td>绝经后 <10 年（<60 岁）</td><td><strong>可能降低 30-50%</strong></td></tr>
+        <tr><td>绝经后 >10 年</td><td><em>增加风险</em></td></tr>
+      </tbody>
+    </table>
+    <div class="example">原因：绝经早期血管还"健康"，E2 恢复保护作用；绝经晚期血管已有动脉硬化，E2 反而促炎、使不稳定斑块易破裂 → 心梗。这是血管生物学的<strong>剂量-时间效应</strong>。</div>
+    <p><strong>主流共识（NAMS 2022）</strong>：HRT 主要用于缓解严重潮热盗汗 + 早绝经（&lt;45 岁）+ 骨质疏松高危；不作为单独心血管预防手段。</p>
+  </div>
+
+  <h4>更年期全身影响</h4>
+  <table>
+    <thead><tr><th>系统</th><th>变化</th></tr></thead>
+    <tbody>
+      <tr><td>血管</td><td>内皮功能下降、动脉硬化加速</td></tr>
+      <tr><td>血脂</td><td>LDL ↑、HDL ↓、Lp(a) ↑</td></tr>
+      <tr><td>代谢</td><td>内脏脂肪 ↑、胰岛素抵抗、糖尿病风险 ↑</td></tr>
+      <tr><td>骨骼</td><td><strong>10 年内骨量丢失 20%</strong>（破骨细胞失去雌激素抑制）</td></tr>
+      <tr><td>神经</td><td>潮热盗汗、情绪波动</td></tr>
+      <tr><td>泌尿生殖</td><td>阴道干涩、反复尿路感染</td></tr>
+      <tr><td>认知</td><td>阿尔茨海默病风险 ↑（<strong>女性 AD 患者是男性 2 倍</strong>）</td></tr>
+    </tbody>
+  </table>
+
+  <h4>男性有没有"更年期"？</h4>
+  <p>有但温和得多：睾酮从 30 岁起每年下降 1-2%，没有女性那种悬崖式下跌。所谓"男性更年期"（PADAM）：睾酮低 + 疲劳、性欲下降、肌肉减少、情绪低。睾酮替代治疗有争议（2013 年 FDA 警告可能增加心血管风险）。</p>
+</div>
+
+<!-- ========== TAB 8 · 主线总结 ========== -->
+<div class="tab-content" id="tab-summary">
+  <h2>⑧ 主线总结 · 激素的共同语法</h2>
+
+  <div class="tldr">
+    激素不是"开关"，而是把外部刺激（美、拥抱、压力、孩子哭声）翻译成身体状态变化的化学语言。同一个激素在不同场景里被激活；看似无关的事（分手像戒断、哺乳期闭经、更年期心血管病）其实是同一系统的不同表现。
+  </div>
+
+  <h3>🔗 这份文档的核心主线</h3>
+
+  <div class="card pink">
+    <h4>女性特有的脆弱性</h4>
+    <p>"雌激素-孕酮周期"既是女性的生理优势，也是女性的脆弱性。所有"女性病"本质上都是同一套系统的不同失效模式：</p>
+    <ul>
+      <li><strong>压力性闭经</strong> = 急性短期关闭 HPG 轴</li>
+      <li><strong>PCOS</strong> = 代谢问题长期扰乱 HPG 轴</li>
+      <li><strong>PMS/PMDD</strong> = 黄体期激素波动 + 神经敏感性</li>
+      <li><strong>产后抑郁</strong> = 激素 90% 骤降的放大版 PMDD</li>
+      <li><strong>避孕药情绪问题</strong> = 人为覆盖 HPG 轴的副作用</li>
+      <li><strong>更年期</strong> = 卵巢永久性停工</li>
+    </ul>
+    <p>理解这条主线，这些问题就不再是孤立的"妇科病"，而是同一系统在不同干扰下的表现。</p>
+  </div>
+
+  <h3>⚗️ 激素的"多重身份"</h3>
+
+  <div class="card blue">
+    <p>同一个激素在不同场景串联起看起来无关的生理过程：</p>
+    <table>
+      <thead><tr><th>激素</th><th>串联的场景</th></tr></thead>
+      <tbody>
+        <tr><td><strong>催产素</strong></td><td>拥抱 → 性高潮 → 分娩 → 哺乳 → 宠物互动 → 信任与共情</td></tr>
+        <tr><td><strong>多巴胺</strong></td><td>美食 → 爱情 → 成就 → 成瘾</td></tr>
+        <tr><td><strong>皮质醇</strong></td><td>压力 → 失眠 → 闭经 → 抑郁 → 代谢综合征</td></tr>
+        <tr><td><strong>血清素 5-HT</strong></td><td>情绪 → 食欲 → 睡眠 → 性欲 → PMS</td></tr>
+        <tr><td><strong>雌激素 E2</strong></td><td>生殖 → 心血管保护 → 骨骼 → 认知 → 情绪</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>🌐 生活场景与激素触发</h3>
+  <table>
+    <thead><tr><th>场景</th><th>核心激素</th><th>机理</th></tr></thead>
+    <tbody>
+      <tr><td>压力</td><td>皮质醇</td><td>长期压力 → 抑制 HPG 轴 → 闭经/性欲下降</td></tr>
+      <tr><td>健身举铁</td><td>睾酮、生长激素、IGF-1</td><td>大重量复合动作 → T 短时升高；过量训练反而抑制性腺</td></tr>
+      <tr><td>睡眠</td><td>睾酮、生长激素、褪黑素</td><td>男性睾酮 70% 在 REM 睡眠分泌；睡不足 5h → T 降 10-15%</td></tr>
+      <tr><td>拥抱/抚摸</td><td>催产素</td><td>20 秒以上显著释放；摸宠物也有效</td></tr>
+      <tr><td>群体/信任</td><td>催产素</td><td>体育赛事、演唱会、宗教仪式中集体分泌</td></tr>
+      <tr><td>赢了比赛/升职</td><td>睾酮、多巴胺</td><td>"胜利激素"效应；输了则皮质醇升高</td></tr>
+      <tr><td>饥饿</td><td>瘦素↓、胃饥饿素↑</td><td>抑制 LH → 厌食症患者闭经</td></tr>
+      <tr><td>季节/光照</td><td>褪黑素、5-HT</td><td>冬季光照少 → 血清素下降 → 季节性情感障碍（SAD）</td></tr>
+      <tr><td>青春期启动</td><td><strong>Kisspeptin</strong></td><td>下丘脑"青春期开关"，触发 GnRH 脉冲；瘦素不足会推迟青春期</td></tr>
+      <tr><td>恋爱分手</td><td>皮质醇↑ + 多巴胺↓</td><td>心碎综合征（Takotsubo 心肌病）真的存在——极端情绪应激致心功能障碍</td></tr>
+    </tbody>
+  </table>
+
+  <h3>💡 实用洞察</h3>
+  <div class="card green">
+    <ol>
+      <li><strong>睡眠是激素调节的基石</strong>。不睡够，其他努力事倍功半。</li>
+      <li><strong>减 5–10% 体重可以戏剧性改变激素状态</strong>——对 PCOS 尤其明显。</li>
+      <li><strong>拥抱、抚摸、亲密接触</strong>是最便宜的催产素补充方式。</li>
+      <li><strong>情绪波动可能是生理信号</strong>——不要忽视经前、产后、更年期的情绪变化，必要时寻求医疗帮助。</li>
+      <li><strong>激素是"网络"而非"线性"</strong>——补一种可能扰动另一种。HRT、避孕药都有这个问题。</li>
+    </ol>
+  </div>
+
+  <h3>📚 可以继续深挖的方向</h3>
+  <ul>
+    <li><strong>压力管理对 HPG 轴的实用干预</strong>——睡眠、运动、冥想怎么量化影响</li>
+    <li><strong>备孕期激素评估</strong>——AMH、FSH、LH、E2 这些数字怎么读</li>
+    <li><strong>甲状腺激素和性激素的相互作用</strong>——T4 异常常被误诊为"月经紊乱"</li>
+    <li><strong>男性的睾酮自然维护</strong>——睡眠、运动、光照、饮食具体机制</li>
+    <li><strong>Kisspeptin 与青春期</strong>——为什么现在女孩青春期提前？</li>
+    <li><strong>肠道菌群与激素</strong>——"estrobolome"与雌激素代谢</li>
+    <li><strong>跨性别激素治疗</strong>——外源激素如何重塑第二性征</li>
+  </ul>
+</div>
+
+<footer>
+  <div class="disclaimer">
+    ⚠️ <strong>免责声明</strong>：本文为内分泌学科普整理，基于公开文献与对话式内容，用于理解与思考。<strong>不能替代医疗建议、诊断或治疗</strong>。涉及具体健康问题（月经异常、情绪障碍、备孕、用药等），请咨询内分泌科、妇科或精神科医生。个体差异大，文中数据和结论仅代表群体水平。
+  </div>
+  生成于 2026 年 5 月 · 内容可自由分享引用 · 打印会自动展开所有 tab
+</footer>
+
+</div>
+
+<script>
+// Tab 切换
+(function(){
+  const btns = document.querySelectorAll('.tab-btn');
+  const contents = document.querySelectorAll('.tab-content');
+
+  function activate(tabId){
+    btns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    contents.forEach(c => c.classList.toggle('active', c.id === 'tab-' + tabId));
+    const activeBtn = document.querySelector('.tab-btn.active');
+    if (activeBtn) activeBtn.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+  }
+
+  btns.forEach(b => {
+    b.addEventListener('click', () => {
+      activate(b.dataset.tab);
+      history.replaceState(null, '', '#' + b.dataset.tab);
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  const hash = window.location.hash.replace('#', '');
+  const validTabs = ['overview','male','female','pms','love','baby','diseases','summary'];
+  if (validTabs.includes(hash)) activate(hash);
+})();
+</script>
+</body>
+</html>
